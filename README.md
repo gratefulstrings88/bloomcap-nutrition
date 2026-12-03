@@ -9,9 +9,9 @@ Preview on your computer: open Terminal in this folder, run `python3 -m http.ser
 
 Anything highlighted yellow on the pages is a blank. Search every `.html` file for these and replace them:
 
-- `[YOUR NAME]`, `[YOUR FIRST NAME]`, `[First Name]`
-- `[YOUR PHONE]` and every `tel:+10000000000` (use the form `tel:+13035551234`)
-- `[YOUR EMAIL]`, `[YOUR TOWN]`
+- Name and email are filled in
+- Phone is filled in: (720) 339-1381
+
 - Prices `[PRICE]`, `[NUMBER]`, `[LENGTH]`, hours, insurance and virtual/in-person answers
 - Your story on About and the home page
 - Client quotes: real ones only, with each client's permission
