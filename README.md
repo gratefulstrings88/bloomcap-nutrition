@@ -49,4 +49,4 @@ Namecheap. Once you pick a domain, add a `CNAME` file and a `sitemap.xml`, and u
 
 ## Photo credits
 
-- `img/food-plate.jpg`: free Unsplash photo, https://unsplash.com/photos/KPDbRyFOTnE (Unsplash License)
+- `img/food-plate.jpg`: free Unsplash photo, https://unsplash.com/photos/5lIoNp2wUB0 (Unsplash License)
