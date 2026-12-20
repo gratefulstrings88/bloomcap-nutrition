@@ -46,3 +46,7 @@ Or swap the form for a Calendly or Practice Better booking link.
 
 Same setup as strategicairportsolutions.com: a GitHub repo published with GitHub Pages, plus a domain from
 Namecheap. Once you pick a domain, add a `CNAME` file and a `sitemap.xml`, and update `robots.txt`.
+
+## Photo credits
+
+- `img/food-plate.jpg`: free Unsplash photo, https://unsplash.com/photos/KPDbRyFOTnE (Unsplash License)
