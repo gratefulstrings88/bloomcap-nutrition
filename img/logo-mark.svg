@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bloomcap Nutrition logo">
+  <!-- leaf -->
+  <path d="M33 9c3-6 10-8 16-6-1 7-7 11-14 10" fill="#3E7A4C"/>
+  <path d="M32 12c0-3 1-5 3-7" fill="none" stroke="#1F4D3A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- orange -->
+  <circle cx="32" cy="37" r="24" fill="#F2A541"/>
+  <circle cx="32" cy="37" r="24" fill="none" stroke="#D9821C" stroke-width="2.5"/>
+  <circle cx="32" cy="37" r="19.5" fill="#FBD08A"/>
+  <!-- mitochondrion -->
+  <g transform="rotate(-28 32 37)">
+    <ellipse cx="32" cy="37" rx="15" ry="8.5" fill="#FFF7EA" stroke="#1F4D3A" stroke-width="2.4"/>
+    <path d="M19.5 37c1.6-4 3.2-4 4.2 0s2.6 4 4 0 2.6-4 4 0 2.6 4 4 0 2.6-4 4 0 2.4 4 3.9 0" fill="none" stroke="#3E7A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

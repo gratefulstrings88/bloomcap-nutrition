@@ -1,4 +1,4 @@
-# Renewal Nutrition website
+# Bloomcap Nutrition website
 
 Five pages: `index.html` (Home), `services.html`, `about.html`, `products.html`, `contact.html`, plus `404.html`.
 Shared look: `css/site.css`. No build step: edit the HTML and it's done.

@@ -44,7 +44,8 @@ p { margin: 0; }
 
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.brand-mark { width: 44px; height: 44px; border-radius: 14px; background: var(--citrus); display: grid; place-items: center; flex: none; }
+.brand-mark { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.brand-mark img { width: 44px; height: 44px; display: block; }
 .brand-name { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; line-height: 1.2; }
 .brand-sub { font-size: 13px; color: var(--muted); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-weight: 600; font-size: 15px; }
