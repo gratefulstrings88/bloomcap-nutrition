@@ -25,11 +25,25 @@ Replace the green and peach boxes labelled "Photo: …" with real photos, saved 
 2. You outdoors in Colorado (home page, about section)
 3. A close, warm portrait (About page)
 
-## Booking form
+## Booking calendar (Calendly)
 
-The forms post to Formspree (free plan). Create a form at formspree.io, then replace
+`contact.html` has a booking calendar that turns on once your Calendly link is filled in. Until then
+the page shows the request form instead.
+
+1. Sign up free at calendly.com and connect your Google Calendar, so booked times block out and
+   busy times can't be booked.
+2. Set up your event as "Free 15-Minute Call" (15 min). For the location pick "Phone call" with
+   "I will call my invitee", so people leave their number. The free plan has one event type;
+   follow-ups and paid sessions as separate types need a paid plan.
+3. Set your available hours, plus a minimum notice (for example 4 hours) and a buffer between calls.
+4. Copy the event's full link (for example `https://calendly.com/andrew-cappetta/free-call`) and put it
+   in `contact.html` in place of `YOUR-CALENDLY-LINK`.
+
+Calendly emails you and the client each time someone books, and the booking lands on your calendar.
+Install the Calendly app on your phone to get an alert there too.
+
+The request forms post to Formspree (free plan). Create a form at formspree.io, then replace
 `https://formspree.io/f/YOUR_FORM_ID` in `index.html` and `contact.html` with your form's address.
-Or swap the form for a Calendly or Practice Better booking link.
 
 ## Colorado rules (C.R.S. 6-1-724)
 

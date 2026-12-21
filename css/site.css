@@ -168,6 +168,10 @@ p { margin: 0; }
   .callbar .btn { padding: 14px; font-size: 16px; }
 }
 
+/* Booking calendar (contact page) */
+.booking { min-width: 0; }
+#booking-calendar { width: 100%; height: 720px; min-width: 300px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+
 /* Newsletter sign-up */
 .footer-signup { display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #34413B; border-bottom: 1px solid #34413B; }
 .footer-signup label { color: #fff; font-weight: 700; }

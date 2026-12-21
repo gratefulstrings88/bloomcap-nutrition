@@ -36,7 +36,7 @@
 <a href="guides.html">Free Guides</a>
 <a href="about.html">About</a>
 <a href="products.html">Products</a>
-<a href="contact.html" class="btn btn-dark" aria-current="page">Book a Free Call</a>
+<a href="contact.html#book" class="btn btn-dark" aria-current="page">Book a Free Call</a>
 </nav>
 </div>
 </header>
@@ -48,16 +48,21 @@
 <div class="stack">
 <span class="pill" style="align-self:flex-start">Contact</span>
 <h1 id="book-heading">Book Your Free 15-Minute Call</h1>
-<p class="lead">Leave your name and number and I'll call you back within a day. Prefer to talk now? Call or text me.</p>
+<p class="lead" id="book-lead" data-calendly-text="Pick a time that works for you. You'll get a confirmation right away. Rather text? Send me a message anytime.">Leave your name and number and I'll call you back within a day. Rather text? Send me a message anytime.</p>
 <a class="big-phone" href="tel:+17203391381">(720) 339-1381</a>
+<div class="btn-row"><a class="btn btn-outline" href="sms:+17203391381">Text Me</a><a class="btn btn-outline" href="tel:+17203391381">Call</a></div>
 <p><a href="mailto:intelligentfoods88@gmail.com">intelligentfoods88@gmail.com</a></p>
 <div class="card" style="margin-top:8px">
 <h3>What Happens Next</h3>
-<p>1. I call you at the time you pick.<br>2. We talk for 15 minutes about your goals.<br>3. If we're a good fit, I'll send your intake form and Colorado client disclosure.</p>
+<p><span id="book-step1" data-calendly-text="1. Pick a time. You'll get a confirmation email.<br>2. I call you at that time">1. Leave your name, number and the best time to call.<br>2. I call you within a day</span> and we talk for 15 minutes about your goals.<br>3. If we're a good fit, I'll send your intake form and Colorado client disclosure.</p>
 </div>
-<p class="muted">Sessions are by video call, so you can meet from home. <span class="fill">[Hours, for example Mon to Fri, 9 to 5]</span></p>
+<p class="muted">Sessions are by video call, so you can meet from home. Hours: Monday to Friday, 10 am to 7 pm Mountain Time, and some weekends. I don&#x27;t take insurance; sessions are paid directly.</p>
 </div>
-<form class="form" action="https://formspree.io/f/mqpbylqo" method="POST" aria-labelledby="book-heading">
+<div class="booking" id="book">
+<!-- Booking: paste your Calendly link below (for example "https://calendly.com/andrew-cappetta/free-call").
+     Until it's filled in, the request form shows instead. -->
+<div id="booking-calendar" data-calendly-url="YOUR-CALENDLY-LINK" hidden></div>
+<form class="form" id="callback-form" action="https://formspree.io/f/mqpbylqo" method="POST" aria-labelledby="book-heading">
 <label>Name<input type="text" name="name" autocomplete="name" required></label>
 <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
 <label class="full">Best time to call<select name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
@@ -65,6 +70,7 @@
 <button type="submit" class="btn btn-dark">Request My Free Call</button>
 <p class="form-note">Please don't include detailed medical information here. We'll talk about it on the call.</p>
 </form>
+</div>
 </div>
 </section>
 
@@ -90,7 +96,23 @@
 
 <div class="callbar">
 <a class="btn btn-outline" href="tel:+17203391381">Call</a>
-<a class="btn btn-dark" href="contact.html">Book Free Call</a>
+<a class="btn btn-dark" href="contact.html#book">Book Free Call</a>
 </div>
+<script>
+(function () {
+  var box = document.getElementById("booking-calendar");
+  var url = box && box.getAttribute("data-calendly-url");
+  if (!url || url.indexOf("https://calendly.com/") !== 0) return; // not set up yet: keep the request form
+  document.getElementById("callback-form").hidden = true;
+  ["book-lead", "book-step1"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = el.getAttribute("data-calendly-text"); });
+  box.className = "calendly-inline-widget";
+  box.setAttribute("data-url", url + (url.indexOf("?") < 0 ? "?" : "&") + "hide_gdpr_banner=1&primary_color=1f4d3a");
+  box.hidden = false;
+  var js = document.createElement("script");
+  js.src = "https://assets.calendly.com/assets/external/widget.js";
+  js.async = true;
+  document.body.appendChild(js);
+})();
+</script>
 </body>
 </html>
