@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="garden">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Where You Are | Bloomcap Nutrition</title>
+<meta name="description" content="Good nutrition isn't all or nothing. Pick the line that sounds most like you, and get a simple four-week path: one small change each week, built on the last.">
+<meta property="og:title" content="Start Where You Are | Bloomcap Nutrition">
+<meta property="og:description" content="Good nutrition isn't all or nothing. Pick the line that sounds most like you, and get a simple four-week path: one small change each week, built on the last.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+.dc a{color:#1F4D3A} .dc a:hover{color:#123226}
+.dc h1,.dc h2,.dc h3{font-family:inherit}
+@media (max-width:720px){ .dc h1{font-size:38px !important} .dc section[style*="padding: 36px"], .dc section[style*="padding: 40px"], .dc div[style*="padding: 48px"], .dc div[style*="padding: 56px"]{padding:24px !important} }
+</style>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../looks.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+<div class="wrap">
+<span>Virtual nutrition therapy, based in Colorado</span>
+<a href="tel:+17203391381">Call or text (720) 339-1381</a>
+</div>
+</div>
+
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html">
+<span class="brand-mark"><img src="../../img/logo-mark.svg" alt="" width="44" height="44"></span>
+<span><span class="brand-name">Bloomcap Nutrition</span><br><span class="brand-sub">Andrew Cappetta, NTM</span></span>
+</a>
+<nav class="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="guides.html" aria-current="page">Free Guides</a>
+<a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="contact.html#book" class="btn btn-dark">Book a Free Discovery Call</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="dc"><div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="width: 100%; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1B2420; background: #FFFFFF; line-height: 1.55">
+
+<!-- Hero -->
+<section style="background: #F3F7F2">
+<div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<nav aria-label="Breadcrumb" style="font-size: 14px; font-weight: 600; color: #4A5751"><a href="guides.html" style="text-decoration: none">Free Guides</a> / Start Here</nav>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; max-width: 860px">Start Where You Are</h1>
+<p style="margin: 0; font-size: 20px; color: #3D4A44; max-width: 720px">Good nutrition isn't all or nothing. Pick the line that sounds most like you, and get a simple four-week path: one small change each week, built on the last.</p>
+</div>
+</section>
+
+<!-- Chooser / path -->
+<section style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 88px">
+
+<sc-if value="{{ showChooser }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.02em">Which sounds most like you right now?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{ stages }}" as="st" hint-placeholder-count="3">
+<button type="button" onClick="{{ st.pick }}" style="text-align: left; background: #FFFFFF; border: 2px solid #DCE5DE; border-radius: 28px; padding: 32px; font: inherit; color: #1B2420; cursor: pointer; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; background: #FBEBD3; color: #6B4A12; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase">{{ st.label }}</span>
+<span style="font-size: 23px; font-weight: 800; line-height: 1.25">{{ st.title }}</span>
+<span style="font-size: 16px; color: #4A5751">{{ st.desc }}</span>
+<span style="margin-top: 8px; font-weight: 800; color: #1F4D3A">Show my 4-week path →</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showPath }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px">
+<span style="align-self: flex-start; background: #FBEBD3; color: #6B4A12; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase">Your path · {{ current.label }}</span>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em">{{ current.pathTitle }}</h2>
+<p style="margin: 0; color: #3D4A44; font-size: 18px">{{ current.pathIntro }}</p>
+</div>
+<button type="button" onClick="{{ reset }}" style="background: none; border: 2px solid #1F4D3A; color: #1F4D3A; padding: 12px 20px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer">Choose a different start</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ current.weeks }}" as="wk" hint-placeholder-count="4">
+<div style="background: #F3F7F2; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 800; color: #1F4D3A; letter-spacing: 0.06em; text-transform: uppercase">Week {{ wk.n }}</div>
+<h3 style="margin: 0; font-size: 20px; line-height: 1.3">{{ wk.habit }}</h3>
+<p style="margin: 0; color: #3D4A44; font-size: 16px">{{ wk.why }}</p>
+<a href="{{ wk.link }}" style="margin-top: auto; font-weight: 700; font-size: 15px">{{ wk.linkText }} →</a>
+</div>
+</sc-for>
+</div>
+<div style="background: #1F4D3A; color: #FFFFFF; border-radius: 28px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 26px">Want Help Sticking With It?</h2>
+<p style="margin: 0; color: #D6E3DA">The 4-Week Reset gives you a weekly call with me to adjust as you go. Start with a free 15-minute call.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="contact.html#book" style="text-decoration: none; background: #F2A541; color: #1B2420; font-weight: 800; padding: 16px 26px; border-radius: 999px">Book a Free Discovery Call</a><a href="seven-day-reset.html" style="text-decoration: none; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; padding: 14px 24px; border-radius: 999px">Get the Free 7-Day Reset</a></div>
+</div>
+</div>
+</sc-if>
+
+</section>
+
+<!-- Foundations -->
+<section style="background: #F3F7F2">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<div style="font-weight: 700; color: #1F4D3A; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">The Big Picture</div>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Five Foundations Every Path Builds On</h2>
+</div>
+<p style="margin: 0; max-width: 420px; color: #4A5751">Holistic nutrition starts with the basics. When these are steady, everything else gets easier.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<a href="guide-pantry-swaps.html" style="text-decoration: none; color: #1B2420; background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 800; color: #F2A541">1</span><span style="font-size: 19px; font-weight: 800">Whole Foods</span><span style="color: #4A5751; font-size: 15px">Foods close to how they grow: wild-caught, grass-fed and pasture-raised where you can</span></a>
+<a href="guide-gut-health.html" style="text-decoration: none; color: #1B2420; background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 800; color: #F2A541">2</span><span style="font-size: 19px; font-weight: 800">Digestion</span><span style="color: #4A5751; font-size: 15px">Slowing down and eating calmly so your body can use your food</span></a>
+<a href="guide-energy.html" style="text-decoration: none; color: #1B2420; background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 800; color: #F2A541">3</span><span style="font-size: 19px; font-weight: 800">Steady Blood Sugar</span><span style="color: #4A5751; font-size: 15px">Protein and healthy fat at every meal for even energy</span></a>
+<a href="guide-hydration.html" style="text-decoration: none; color: #1B2420; background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 800; color: #F2A541">4</span><span style="font-size: 19px; font-weight: 800">Hydration</span><span style="color: #4A5751; font-size: 15px">Enough water, especially in Colorado's dry, high air</span></a>
+<a href="guide-healthy-fats.html" style="text-decoration: none; color: #1B2420; background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 800; color: #F2A541">5</span><span style="font-size: 19px; font-weight: 800">Healthy Fats</span><span style="color: #4A5751; font-size: 15px">Traditional fats in, refined seed oils out</span></a>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
+<div style="border-radius: 32px; background: #FBEBD3; padding: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Want a Path Built Just for You?</h2>
+<p style="margin: 0; color: #5A4214; font-size: 18px">These paths are a general start. Your food journal shows exactly where your best first step is.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="contact.html#book" style="text-decoration: none; background: #1F4D3A; color: #FFFFFF; font-weight: 800; padding: 18px 28px; border-radius: 999px">Book a Free Discovery Call</a>
+<a href="energy-quiz.html" style="text-decoration: none; background: #FFFFFF; color: #1F4D3A; font-weight: 700; padding: 18px 26px; border-radius: 999px">Take the Energy Quiz</a>
+</div>
+</div>
+</section>
+
+</div>
+</template>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-top">
+<strong>Bloomcap Nutrition · Andrew Cappetta, NTM</strong>
+<span><a href="tel:+17203391381">(720) 339-1381</a> · <a href="mailto:intelligentfoods88@gmail.com">intelligentfoods88@gmail.com</a> · Based in Colorado</span>
+</div>
+<form class="footer-signup" action="https://formspree.io/f/mljnplby" method="POST">
+<label for="nl-footer">Get useful nutrition tips and new free guides by email</label>
+<div><input id="nl-footer" type="email" name="email" placeholder="Your email" autocomplete="email" required><input type="hidden" name="signed_up_from" value="footer"><button type="submit" class="btn btn-primary">Sign Up</button></div>
+</form>
+<nav class="footer-links" aria-label="Footer">
+<a href="services.html">Services</a><a href="guides.html">Free Guides</a><a href="about.html">About</a><a href="products.html">Products</a><a href="contact.html">Contact</a>
+</nav>
+<p class="disclosure">Andrew Cappetta is a Nutrition Therapist Master (NTM) certified by the Nutrition Therapy Institute. I am not licensed, certified or registered by the State of Colorado as a health-care professional, and I am not a registered dietitian. I don't diagnose or treat disease. Please discuss any recommendations with your physician. Statements about dietary supplements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
+<span>© 2026 Bloomcap Nutrition</span>
+</div>
+</footer>
+
+<div class="callbar">
+<a class="btn btn-outline" href="tel:+17203391381">Call</a>
+<a class="btn btn-dark" href="contact.html#book">Book a Free Discovery Call</a>
+</div>
+<script src="../../js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { stage: null };
+}
+renderVals() {
+var self = this;
+var STAGES = [
+{ id: 'start', label: 'Just getting started', title: 'I want to feel better but don\'t know where to begin', desc: 'Lots of takeout, packaged food or skipped meals. Busy days decide what I eat.',
+  pathTitle: 'Four Small Wins to Build On', pathIntro: 'No overhauls. Each week adds one habit that makes the next one easier.',
+  weeks: [
+  { n: 1, habit: 'Drink a glass of water when you wake, then most of your water between meals', why: 'Keep it to small sips while you eat so digestion can do its job. An easy win that often helps energy and cravings within days.', link: 'guide-hydration.html', linkText: 'Hydration guide' },
+  { n: 2, habit: 'Eat breakfast with protein within 30 minutes of waking', why: 'An early, protein-rich start sets up steadier energy and fewer cravings for the rest of the day.', link: 'guide-energy.html', linkText: 'Energy crash guide' },
+  { n: 3, habit: 'Add one vegetable to lunch and dinner', why: 'Frozen, canned or raw all count. More fiber and nutrients with almost no extra work.', link: 'guide-balanced-plate.html', linkText: 'Balanced plate guide' },
+  { n: 4, habit: 'Swap one packaged snack for a whole-food snack', why: 'Nuts, cheese, hard-boiled eggs or apple with almond butter keep you fuller than chips or candy.', link: 'guide-pantry-swaps.html', linkText: 'Pantry swaps guide' } ] },
+{ id: 'mid', label: 'Good days and bad days', title: 'I eat pretty well, but it\'s inconsistent', desc: 'I know what to do. Busy weeks, stress or travel knock me off track.',
+  pathTitle: 'Make Good Days the Default', pathIntro: 'This path is about planning and routines, so eating well doesn\'t depend on willpower.',
+  weeks: [
+  { n: 1, habit: 'Plan three dinners every weekend', why: 'Deciding ahead removes the 5 p.m. scramble that leads to takeout.', link: 'guide-family-dinners.html', linkText: 'Family dinners guide' },
+  { n: 2, habit: 'Build a balanced plate at most meals', why: 'One simple picture to check every meal against, no counting needed.', link: 'guide-balanced-plate.html', linkText: 'Balanced plate guide' },
+  { n: 3, habit: 'Plan your afternoon snack before you need it', why: 'A planned snack beats whatever is in the break room at 3 p.m.', link: 'guide-energy.html', linkText: 'Energy crash guide' },
+  { n: 4, habit: 'Read the labels on the five packaged foods you buy most', why: 'Small swaps on foods you eat every day add up fastest.', link: 'guide-reading-labels.html', linkText: 'Label reading guide' } ] },
+{ id: 'adv', label: 'Doing the work, still stuck', title: 'I eat well but still don\'t feel great', desc: 'I\'m doing the "right" things, but energy, digestion or sleep still aren\'t where I want them.',
+  pathTitle: 'Look a Layer Deeper', pathIntro: 'When the basics are in place, the answers are usually in the patterns. This path helps you find yours.',
+  weeks: [
+  { n: 1, habit: 'Keep a food-and-feelings log for seven days', why: 'Write what you ate and how you felt an hour or two later. Patterns show up fast.', link: 'guide-gut-health.html', linkText: 'Gut health guide' },
+  { n: 2, habit: 'Upgrade your fats', why: 'Swap refined seed oils for olive oil, avocado, grass-fed butter or ghee, and add wild-caught fish.', link: 'guide-healthy-fats.html', linkText: 'Healthy fats guide' },
+  { n: 3, habit: 'Set a caffeine cutoff and an evening wind-down', why: 'Sleep and stress shape energy and digestion more than most people expect.', link: 'guide-sleep.html', linkText: 'Sleep guide' },
+  { n: 4, habit: 'Look at your log and the bigger picture', why: 'If patterns are still unclear, a food journal report can show what\'s happening in the numbers.', link: 'sample-report.html', linkText: 'See a sample report' } ] }
+];
+var cur = null;
+STAGES.forEach(function (s) { if (s.id === self.state.stage) cur = s; });
+return {
+showChooser: !cur,
+showPath: !!cur,
+current: cur || STAGES[0],
+stages: STAGES.map(function (s) { return { label: s.label, title: s.title, desc: s.desc, pick: function () { self.setState({ stage: s.id }); } }; }),
+reset: function () { self.setState({ stage: null }); }
+};
+}
+}
+dcMount(Component);
+</script>
+<div class="compare"><a href="../index.html">← Compare all four designs</a></div></body>
+</html>
