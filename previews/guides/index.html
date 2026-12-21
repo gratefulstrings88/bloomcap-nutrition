@@ -1,0 +1,36 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Free Guides layouts | Bloomcap Nutrition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3ed;color:#15382e;font:15px/1.45 system-ui,sans-serif}header,nav,main{display:flex;align-items:center;gap:14px}header{justify-content:space-between;flex-wrap:wrap;margin:20px 2vw 22px}nav{flex-wrap:wrap}h1{font:700 26px/1.25 system-ui;margin:0 0 4px;letter-spacing:-.04em}p{margin:0;color:#43594f}a{color:inherit;font-size:14px;font-weight:650;text-underline-offset:4px}button{font:inherit;font-size:14px;cursor:pointer;font-weight:650;color:inherit;border:none;padding:11px 17px;border-radius:24px;background:white}button[aria-pressed=true]{background:#1f4d3a;color:white}
+main{align-items:start;overflow:auto;padding:0 2vw 30px;scroll-snap-type:x proximity;scroll-padding:2vw}article{flex:1 0 280px;scroll-snap-align:start;min-width:0}article>a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px 12px;text-decoration:none;font-size:16px}a span{background:#fff;border-radius:20px;padding:7px 13px;font-size:13px}a:hover{text-decoration:underline}
+section{margin:auto;width:100%;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 4px 12px #13342812;background:white}iframe{display:block;border:none;transform-origin:0 0;width:390px;height:844px}
+.desktop main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.desktop iframe{width:1280px;height:900px}.desktop section{border-radius:10px}
+@media(max-width:800px){article{flex-basis:min(390px,90vw)}body.desktop main{grid-template-columns:1fr}header{margin:14px 4vw}main{padding-inline:4vw;scroll-padding:4vw}h1{font-size:23px}nav{gap:10px}nav a{font-size:13px}p{font-size:14px}}
+</style>
+<header><div><h1>Bloomcap · Free Guides</h1><p>Try each layout below. Booking links open your live calendar.</p></div><nav><a href="../../guides.html">Current page</a><a href="call.html">Booking preview</a><div><button aria-pressed="true">Phone</button><button aria-pressed="false">Desktop</button></div></nav></header>
+<main></main>
+<script>
+const pages=['topics','search','starter','directory'],names=['Choose a goal','Search first','Start with a meal','Topic directory'];
+const main=document.querySelector('main');
+pages.forEach((slug,i)=>{
+const col=document.createElement('article');
+col.innerHTML='<a href="'+slug+'.html">'+(i+1)+'. '+names[i]+'<span>Open</span></a><section><iframe title="'+names[i]+'" src="'+slug+'.html"></iframe></section>';
+main.append(col)
+})
+function fit(){
+ for (const f of document.querySelectorAll('iframe')){
+ const s=Math.min(1,f.parentElement.parentElement.clientWidth/f.offsetWidth);
+ f.style.transform='scale('+s+')';
+ f.parentElement.style.width=f.offsetWidth*s+'px';
+ f.parentElement.style.height=f.offsetHeight*s+'px';
+ }
+}
+const buttons=document.querySelectorAll('button');
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+ document.body.classList.toggle('desktop',i===1)
+ buttons.forEach(x=>x.setAttribute('aria-pressed',x===btn))
+ main.scrollLeft=0;fit()
+})
+window.addEventListener('resize',fit);fit()
+</script></html>
