@@ -37,7 +37,7 @@ the page shows the request form instead.
    follow-ups and paid sessions as separate types need a paid plan.
 3. Set your available hours, plus a minimum notice (for example 4 hours) and a buffer between calls.
 4. Copy the event's full link (for example `https://calendly.com/andrew-cappetta/free-call`) and put it
-   in `contact.html` in place of `YOUR-CALENDLY-LINK`.
+   in `contact.html` as `data-calendly-url` (set 2026-12-20 to `https://calendly.com/gratefulstrings88/free-call`).
 
 Calendly emails you and the client each time someone books, and the booking lands on your calendar.
 Install the Calendly app on your phone to get an alert there too.

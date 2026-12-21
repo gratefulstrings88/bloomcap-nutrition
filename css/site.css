@@ -181,3 +181,11 @@ p { margin: 0; }
 .signup-band { background: #1F4D3A; color: #fff; border-radius: 28px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: center; }
 .signup-band p { color: #D6E3DA; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Make the hidden attribute win over display rules (used by the booking swap) */
+[hidden] { display: none !important; }
+
+/* Numbered steps (contact page "What Happens Next") */
+.steps { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 14px; line-height: 1.6; font-size: 17px; }
+.steps li { padding-left: 4px; }
+.steps li::marker { font-weight: 800; color: var(--ink); }
