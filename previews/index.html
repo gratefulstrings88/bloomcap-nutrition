@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bloomcap | Compare designs</title><style>body{max-width:1250px;margin:4vw auto;padding:0 4vw;background:#f3f2ec;color:#19392e;font:16px system-ui}h1{font:normal clamp(32px,4vw,60px) Georgia;margin:14px 0 32px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:32px}a{color:inherit;text-decoration:none}img{display:block;width:100%;margin-bottom:12px;border-radius:12px;box-shadow:0 4px 16px #1232}a:hover img{outline:3px solid}</style>BLOOMCAP NUTRITION<h1>Explore four designs</h1><main><a href="garden/index.html"><img src="garden.webp" alt=""><b>01 &nbsp; Organic & earthy</b></a><a href="clear/index.html"><img src="clear.webp" alt=""><b>02 &nbsp; Modern & minimal</b></a><a href="forest/index.html"><img src="forest.webp" alt=""><b>03 &nbsp; Premium wellness</b></a><a href="hello/index.html"><img src="hello.webp" alt=""><b>04 &nbsp; Warm & approachable</b></a></main></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bloomcap | Compare designs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefe9;color:#18392e;font:16px system-ui}header{padding:24px 2vw 16px}h1{font:normal clamp(28px,3vw,48px) Georgia;margin:0 0 8px}p{margin:0;font-size:14px}main{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:12px;padding:0 2vw 20px;overflow:auto;height:calc(100dvh - 130px);scroll-snap-type:x proximity;scroll-padding:2vw}article{scroll-snap-align:start}a{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;z-index:2;padding:14px;background:#18392e;color:white;text-decoration:none;font-weight:600;font-size:14px}a:hover{background:#40624b}div{overflow:hidden;position:relative;background:white}iframe{border:0;pointer-events:none;transform-origin:top left;width:1360px;height:12000px;position:absolute}
+@media(max-width:700px){main{grid-template-columns:repeat(4,85vw);height:calc(100dvh - 145px)}}
+</style>
+<header><h1>Bloomcap Nutrition</h1><p>Scroll to compare the four homepages. Select a title to explore the full site.</p></header><main></main>
+<script>
+const names=['Organic & earthy','Modern & minimal','Premium wellness','Warm & approachable']
+const frames=['garden','clear','forest','hello'].map((name,i)=>{
+const col=document.createElement('article')
+col.innerHTML='<a href="'+name+'/index.html">0'+(i+1)+' &nbsp; '+names[i]+' <span>Open</span></a><div><iframe tabindex="-1" title="'+names[i]+'" src="'+name+'/index.html"></iframe></div>'
+document.querySelector('main').append(col)
+return col.querySelector('iframe')
+})
+function fit(){
+for(const f of frames){
+const k=f.parentElement.clientWidth/1360
+f.style.transform='scale('+k+')'
+f.parentElement.style.height=Math.ceil(k*12000)+'px'
+}
+}
+fit()
+window.onresize=fit
+window.onload=async()=>{
+try{
+const docs=frames.map(f=>f.contentDocument)
+await Promise.all(docs.map(d=>d.fonts.ready))
+const rows=docs.map(d=>Array.from(d.querySelectorAll('.site-header,main>section:not([hidden]),.quick,footer')))
+rows[0].forEach((_,i)=>{
+const height=Math.max(...rows.map(r=>r[i].offsetHeight))
+rows.forEach(r=>r[i].style.minHeight=height+'px')
+})
+frames.forEach((f,i)=>f.style.height=docs[i].body.offsetHeight+'px')
+fit=()=>frames.forEach(f=>{const k=f.parentElement.clientWidth/1360;f.style.transform='scale('+k+')';f.parentElement.style.height=Math.ceil(k*f.offsetHeight)+'px'})
+window.onresize=fit;fit()
+}catch{}
+}
+</script></html>
