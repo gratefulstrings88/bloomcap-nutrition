@@ -32,7 +32,7 @@ body{background:#E7ECE8;margin:0}
 </style>
 </head>
 <body>
-<div class="toolbar"><a href="guides.html">← Back to Free Guides</a><span>Tap the boxes to check off each day. Your answers save on this device.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="window.print()">Print or Save as PDF</button><button type="button" id="reset-clear" style="background:transparent;color:#fff;border:1.5px solid #fff">Clear My Answers</button></span></div>
+<div class="toolbar"><a href="guides.html">← Back to Free Guides</a><span>Tap the boxes to check off each day. Progress stays in this browser. Clearing site data erases it. On day 7, print your results for your session.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="window.print()">Print or Save as PDF</button><button type="button" id="reset-clear" style="background:transparent;color:#fff;border:1.5px solid #fff">Clear My Answers</button></span></div>
 <div class="sheets">
 <div class="sheet">
 <div style="width: 816px; height: 1056px; box-sizing: border-box; padding: 48px 52px 40px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1B2420; background: #FFFFFF; line-height: 1.4; display: flex; flex-direction: column; gap: 18px; overflow: hidden; position: relative">
@@ -295,7 +295,7 @@ fit();window.addEventListener('resize',fit);window.addEventListener('beforeprint
 (function () {
   var KEY = "bloomcap-reset-v1", data = {};
   try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { document.querySelector(".toolbar span").textContent="Saving is unavailable. Print your answers before leaving."; } }
 
   // Habit tracker: the 14px squares become tappable checkboxes
   var boxes = [].slice.call(document.querySelectorAll('.sheet td span[style*="width: 14px"]'));

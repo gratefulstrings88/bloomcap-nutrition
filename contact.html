@@ -13,7 +13,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=2">
-</head>
+<style>
+.hero .split{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#book{display:grid;gap:15px;grid-template-columns:minmax(0,1fr);scroll-margin-top:16px}
+#book h2,#book p{margin:0}
+#callback summary{font-weight:700;cursor:pointer;padding:12px 0}
+#callback form{margin-top:16px}
+#booking-calendar{min-width:0;height:780px}
+@media(max-width:760px){#book{order:-1}.callbar{display:none}.hero{padding-top:24px}.hero .split{grid-template-columns:100%}.big-phone{font-size:26px}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -48,33 +56,37 @@
 <div class="stack">
 <span class="pill" style="align-self:flex-start">Contact</span>
 <h1 id="book-heading">Book Your Free 15-Minute Discovery Call</h1>
-<p class="lead" id="book-lead" data-calendly-text="Pick a time that works for you. You'll get a confirmation right away. Rather text? Send me a message anytime.">Leave your name and number and I'll call you back within a day. Rather text? Send me a message anytime.</p>
+<p class="lead">Pick a time for a free 15-minute phone call. I’ll call the number you provide. We’ll talk about your goals and whether working together feels right.</p>
 <a class="big-phone" href="tel:+17203391381">(720) 339-1381</a>
 <div class="btn-row"><a class="btn btn-outline" href="sms:+17203391381">Text Me</a><a class="btn btn-outline" href="tel:+17203391381">Call</a></div>
 <p><a href="mailto:intelligentfoods88@gmail.com">intelligentfoods88@gmail.com</a></p>
 <div class="card" style="margin-top:8px">
 <h3>What Happens Next</h3>
 <ol class="steps">
-<li id="book-step1" data-calendly-text="Pick a time. You'll get a confirmation email.">Leave your name, number and the best time to call.</li>
-<li id="book-step2" data-calendly-text="I call you at that time and we talk for 15 minutes about your goals.">I call you within a day and we talk for 15 minutes about your goals.</li>
+<li>Check the time zone, choose a date and time, then enter your contact details.</li>
+<li>Finish scheduling and look for a confirmation email. Keep it handy if you need to reschedule.</li>
 <li>If we're a good fit, I'll send your intake form and Colorado client disclosure.</li>
 </ol>
 </div>
-<p class="muted">Sessions are by video call, so you can meet from home. Hours: Monday to Friday, 10 am to 7 pm Mountain Time, and some weekends. I don&#x27;t take insurance; sessions are paid directly.</p>
+<p class="muted">After the phone consultation, nutrition sessions are by video call, so you can meet from home. Discovery calls are available Monday to Friday, 10 am to 7 pm Mountain Time. I don&#x27;t take insurance; sessions are paid directly.</p>
 </div>
 <div class="booking" id="book">
-<p>In this free 15-minute call, we’ll talk about your goals, answer your questions and see if working together feels right. There’s no obligation to sign up.</p>
-<!-- Booking: paste your Calendly link below (for example "https://calendly.com/andrew-cappetta/free-call").
-     Until it's filled in, the request form shows instead. -->
-<div id="booking-calendar" data-calendly-url="https://calendly.com/gratefulstrings88/free-call" hidden></div>
-<form class="form" id="callback-form" action="https://formspree.io/f/mqpbylqo" method="POST" aria-labelledby="book-heading">
+<h2>Choose a time for your free call</h2>
+<p>Check the time zone shown on the calendar. There’s no obligation to sign up.</p>
+<a class="btn btn-dark" id="direct-book" href="https://calendly.com/gratefulstrings88/free-call" target="_blank" rel="noopener">Open Calendly in a new tab ↗</a>
+<details id="callback"><summary>Prefer a callback?</summary>
+<p>Leave a number and a convenient time. I’ll call within a day. This request doesn’t reserve a calendar slot.</p>
+<form class="form" id="callback-form" action="https://formspree.io/f/mqpbylqo" method="POST" aria-label="Request a callback">
 <label>Name<input type="text" name="name" autocomplete="name" required></label>
 <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-<label class="full">Best time to call<select name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
-<label class="full">What would you like help with? (a sentence is plenty)<textarea name="message" rows="3"></textarea></label>
-<button type="submit" class="btn btn-dark">Request My Free Discovery Call</button>
+<label class="full">Best time to call (Mountain Time)<select name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+<label class="full">Scheduling notes (optional, no health information)<textarea name="message" rows="3"></textarea></label>
+<button type="submit" class="btn btn-dark">Request a Callback</button>
 <p class="form-note">Please don't include detailed medical information here. We'll talk about it on the call.</p>
 </form>
+</details>
+<iframe id="booking-calendar" title="Schedule a free 15-minute phone call with Andrew Cappetta" src="https://calendly.com/gratefulstrings88/free-call?embed_domain=gratefulstrings88.github.io&amp;embed_type=Inline&amp;hide_event_type_details=1&amp;primary_color=1f4d3a"></iframe>
+<p>Can’t find a time? <a href="sms:+17203391381">Text me</a> or <a href="tel:+17203391381">call (720) 339-1381</a>.</p>
 </div>
 </div>
 </section>
@@ -103,21 +115,6 @@
 <a class="btn btn-outline" href="tel:+17203391381">Call</a>
 <a class="btn btn-dark" href="contact.html#book">Book a Free Discovery Call</a>
 </div>
-<script>
-(function () {
-  var box = document.getElementById("booking-calendar");
-  var url = box && box.getAttribute("data-calendly-url");
-  if (!url || url.indexOf("https://calendly.com/") !== 0) return; // not set up yet: keep the request form
-  document.getElementById("callback-form").hidden = true;
-  ["book-lead", "book-step1", "book-step2"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = el.getAttribute("data-calendly-text"); });
-  box.className = "calendly-inline-widget";
-  box.setAttribute("data-url", url + (url.indexOf("?") < 0 ? "?" : "&") + "hide_gdpr_banner=1&primary_color=1f4d3a");
-  box.hidden = false;
-  var js = document.createElement("script");
-  js.src = "https://assets.calendly.com/assets/external/widget.js";
-  js.async = true;
-  document.body.appendChild(js);
-})();
-</script>
+
 </body>
 </html>
