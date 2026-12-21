@@ -167,3 +167,13 @@ p { margin: 0; }
   .callbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); z-index: 50; }
   .callbar .btn { padding: 14px; font-size: 16px; }
 }
+
+/* Newsletter sign-up */
+.footer-signup { display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #34413B; border-bottom: 1px solid #34413B; }
+.footer-signup label { color: #fff; font-weight: 700; }
+.footer-signup div, .signup-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.footer-signup input[type=email], .signup-form input[type=email] { flex: 1 1 220px; padding: 14px; border: 1px solid #B9C8BE; border-radius: 999px; font: inherit; background: #fff; color: var(--ink); }
+.footer-signup .btn, .signup-form .btn { display: inline-block; margin: 0; padding: 14px 24px; font-size: 16px; grid-column: auto; }
+.signup-band { background: #1F4D3A; color: #fff; border-radius: 28px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: center; }
+.signup-band p { color: #D6E3DA; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
